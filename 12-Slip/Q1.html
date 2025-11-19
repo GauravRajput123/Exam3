@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app="empApp" ng-controller="empCtrl">
+
+    <h2>Enter Employee Details</h2>
+
+    <!-- USER INPUT FORM -->
+    <input type="text" ng-model="emp.name" placeholder="Employee Name">
+    <input type="text" ng-model="emp.id" placeholder="Employee ID">
+    <input type="text" ng-model="emp.pin" placeholder="Pin Code">
+    <input type="text" ng-model="emp.address" placeholder="Address">
+
+    <button ng-click="addEmployee()">Add Employee</button>
+
+    <hr>
+
+    <h3>Employee Details</h3>
+
+    <!-- OUTPUT TABLE -->
+    <table border="1" width="60%">
+        <tr>
+            <th>Employee Name</th>
+            <th>Employee ID</th>
+            <th>Pin Code</th>
+            <th>Address</th>
+        </tr>
+
+        <tr ng-repeat="e in employees">
+            <td>{{ e.name }}</td>
+            <td>{{ e.id }}</td>
+            <td>{{ e.pin }}</td>
+            <td>{{ e.address }}</td>
+        </tr>
+    </table>
+
+    <!-- ANGULARJS SCRIPT -->
+    <script>
+        var app = angular.module("empApp", []);
+
+        app.controller("empCtrl", function($scope) {
+
+            // Default list
+            $scope.employees = [
+                {name: 'John Doe', id: 'E001', pin: '123456', address: '123 Main St'},
+                {name: 'Jane Smith', id: 'E002', pin: '654321', address: '456 High St'}
+            ];
+
+            // Add new employee
+            $scope.addEmployee = function() {
+                $scope.employees.push({
+                    name: $scope.emp.name,
+                    id: $scope.emp.id,
+                    pin: $scope.emp.pin,
+                    address: $scope.emp.address
+                });
+
+                // Clear input fields
+                $scope.emp = {};
+            };
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+ng new api-demo
+cd api-demo
+
+✅ Step 2: Enable HttpClientModule
+Open src/app/app.module.ts and add:
+
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { HttpClientModule } from '@angular/common/http';
+import { AppComponent } from './app.component';  // ✔ standalone component
+
+@NgModule({
+  imports: [
+    BrowserModule,
+    HttpClientModule,
+    AppComponent   // ✔ standalone component imported here
+  ],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
+
+//ng generate service api
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+
+  private apiUrl = 'https://jsonplaceholder.typicode.com/posts';
+
+  constructor(private http: HttpClient) {}
+
+  // Observable returning API data
+  getPosts(): Observable<any> {
+    return this.http.get(this.apiUrl);
+  }
+}
+
+Open src/app/app.component.ts:
+
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ApiService } from './api.service';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './app.component.html'
+})
+export class AppComponent {
+  posts: any[] = [];
+
+  constructor(private api: ApiService) {}
+
+  ngOnInit() {
+    this.api.getPosts().subscribe(data => {
+      this.posts = data;
+    });
+  }
+}
+
+
+Open src/app/app.component.html:
+
+<h2>Posts from API</h2>
+
+<ul>
+  <li *ngFor="let post of posts">
+    <strong>{{ post.title }}</strong><br>
+    {{ post.body }}
+    <hr>
+  </li>
+</ul>
+
+src/main.ts
+
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import { provideHttpClient } from '@angular/common/http';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideHttpClient()    // VERY IMPORTANT
+  ]
+});
+
+
+ng serve

@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "title": "hero",
+    "director": "mukesh",
+    "year": 2025
+  },
+  {
+    "id": 2,
+    "title": "kantara",
+    "director": "rohit",
+    "year": 2025
+  }
+]
